@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6788129517">
+  <title>Online Workout Timer: Tabata, EMOM &amp; AMRAP - RankTime</title>
+  <meta name="description" content="Free browser workout timer for Tabata 20/10, EMOM, AMRAP, and custom HIIT intervals. Audio countdown cues, round counter, keyboard controls, and zero signup.">
+  <meta property="og:site_name" content="RankTime">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ranktime.app/tools/workout-timer/">
+  <meta property="og:title" content="Free Online Workout Timer: HIIT, Tabata, EMOM &amp; AMRAP - RankTime">
+  <meta property="og:description" content="Free browser workout timer for Tabata 20/10, EMOM, AMRAP, and custom HIIT intervals. Audio cues, round counter, and zero signup.">
+  <meta property="og:image" content="https://ranktime.app/tools/workout-timer/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Online Workout Timer: HIIT, Tabata, EMOM &amp; AMRAP - RankTime">
+  <meta name="twitter:description" content="Free browser workout timer for Tabata 20/10, EMOM, AMRAP, and custom HIIT intervals.">
+  <meta name="twitter:image" content="https://ranktime.app/tools/workout-timer/og.jpg">
+  <link rel="canonical" href="https://ranktime.app/tools/workout-timer/">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/base.css?v=1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "RankTime Online Workout Timer",
+        "url": "https://ranktime.app/tools/workout-timer/",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Person", "name": "Ciprian Vatamanu", "url": "https://ranktime.app/about/" },
+        "description": "Free online HIIT, Tabata, EMOM, and AMRAP interval timer with sound cues, round tracking, and preset workouts."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I set a Tabata 20/10 timer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Select the Tabata tab above for 20 seconds of work, 10 seconds of rest, and 8 rounds (4 minutes total), then press Start."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the EMOM timer work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pick EMOM, choose the number of minutes, and press Start. The clock counts down 60 seconds per minute and plays a tone at the start of every new minute."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I track AMRAP rounds here?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Choose the AMRAP mode, set your time cap such as 12 or 20 minutes for Cindy, and tap Log Round (or press L) as you complete each round."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ranktime.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Workout Timer", "item": "https://ranktime.app/tools/workout-timer/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand-link" href="/">
+        <img class="logo" src="/logo.png" width="30" height="30" alt="RankTime logo">
+        <div class="brand">RankTime</div>
+      </a>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/guides/">Guides</a>
+        <a href="/tools/workout-timer/" aria-current="page">Timer</a>
+        <a href="/whats-new/">What&#39;s New</a>
+        <a href="/whats-next/">What&#39;s Next</a>
+        <a href="/about/">About</a>
+        <a href="/support/">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Workout Timer</nav>
+    <h1>Online Workout Timer: HIIT, Tabata, EMOM &amp; AMRAP</h1>
+    <p class="byline">Free browser timer · Built by <a href="/about/">Ciprian Vatamanu</a>, creator of RankTime</p>
+
+    <section class="tool-panel" aria-label="Interactive workout timer">
+      <div class="tool-tabs" id="modeTabs">
+        <button class="tool-tab on" data-mode="tabata" type="button">Tabata 20/10</button>
+        <button class="tool-tab" data-mode="hiit" type="button">Custom HIIT</button>
+        <button class="tool-tab" data-mode="emom" type="button">EMOM</button>
+        <button class="tool-tab" data-mode="amrap" type="button">AMRAP</button>
+      </div>
+
+      <div class="tool-clock-box">
+        <div class="tool-phase ready" id="tPhase">READY</div>
+        <div class="tool-time" id="tClock">00:20</div>
+        <div class="tool-sub" id="tInfo">Round 1 of 8 · Total 04:00</div>
+        <div class="tool-bar"><div id="tBar"></div></div>
+      </div>
+
+      <div class="tool-controls">
+        <button class="tool-btn go" id="tStart" type="button">Start</button>
+        <button class="tool-btn" id="tReset" type="button">Reset</button>
+        <button class="tool-btn" id="tLap" type="button" hidden>Log Round (0)</button>
+        <button class="tool-btn" id="tSound" type="button" aria-pressed="true">Sound: On</button>
+      </div>
+
+      <div class="tool-inputs" id="tInputs">
+        <div class="tool-field" id="fWork">
+          <label for="inWork">Work (sec)</label>
+          <input id="inWork" type="number" min="5" max="3600" value="20">
+        </div>
+        <div class="tool-field" id="fRest">
+          <label for="inRest">Rest (sec)</label>
+          <input id="inRest" type="number" min="0" max="600" value="10">
+        </div>
+        <div class="tool-field" id="fRounds">
+          <label for="inRounds">Rounds</label>
+          <input id="inRounds" type="number" min="1" max="99" value="8">
+        </div>
+        <div class="tool-field" id="fPrep">
+          <label for="inPrep">Get Ready (sec)</label>
+          <input id="inPrep" type="number" min="0" max="30" value="5">
+        </div>
+      </div>
+      <p style="margin:14px 0 0;font-size:13px;color:var(--muted);text-align:center">Shortcuts: Space starts or pauses, R resets, L logs an AMRAP round.</p>
+    </section>
+
+    <p class="lead">Run a Tabata sprint, an every-minute-on-the-minute block, an AMRAP test, or custom work/rest intervals directly in your browser with zero ads, logins, or tracking. Prefer hands-free camera rep counting and Apple Health sync? Try RankTime on iPhone.</p>
+
+    <h2>Workout structure &amp; guides</h2>
+    <p>Match your timer mode to the protocol and physiology guides in our library:</p>
+    <ul>
+      <li><strong><a href="/guides/tabata-workout/">Tabata 20/10 protocol</a>:</strong> 20 seconds all-out effort, 10 seconds rest, 8 rounds for 4 minutes of high aerobic and anaerobic demand.</li>
+      <li><strong><a href="/guides/hiit-intervals/">Custom HIIT intervals</a>:</strong> adjust ratios cleanly from 1:1 (40s/40s) for endurance to 1:2 (30s/60s) for repeated high-output efforts.</li>
+      <li><strong><a href="/guides/emom-workout/">EMOM workouts</a>:</strong> perform a fixed rep count at the top of every minute and earn faster recovery by moving cleanly and efficiently.</li>
+      <li><strong><a href="/guides/amrap-workout/">AMRAP</a> &amp; <a href="/guides/cindy-workout/">Cindy (20 min)</a>:</strong> set a fixed cap and tap <strong>Log Round</strong> as you finish every cycle of pull-ups, push-ups, and squats.</li>
+      <li><strong><a href="/guides/rest-between-sets/">Rest between sets guide</a>:</strong> how long to rest when switching from conditioning circuits back to strength hypertrophy work.</li>
+    </ul>
+
+    <section class="app-cta">
+      <img src="/logo.png" alt="RankTime app icon" width="72" height="72">
+      <div>
+        <h2>Want the iPhone camera to count your reps?</h2>
+        <p>RankTime on iPhone adds on-device AI rep counting for 14 exercises, live camera hold timing for planks and wall sits, Polar H10 heart rate zones, GPS runs, and 21 military ranks.</p>
+        <div class="cta-row">
+          <a class="store-badge" href="https://apps.apple.com/app/id6788129517"><img src="/assets/app-store-badge.svg" alt="Download on the App Store" width="180" height="60"></a>
+          <a class="ghost-btn" href="/">Explore iPhone app</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="author-box" aria-label="About the creator">
+      <strong>Built by <a href="/about/">Ciprian Vatamanu</a></strong>
+      <p>The browser timer uses deterministic delta timing with synthesized Web Audio tones and stores zero workout data off your device. <a href="/about/">About RankTime &rarr;</a></p>
+      <p class="disclaimer"><strong>Training disclaimer:</strong> Educational timing utility only. Warm up properly and stop immediately if you experience dizziness, chest pain, or sharp joint discomfort.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <span>&copy; 2026 RankTime · Built by Ciprian Vatamanu</span>
+      <nav>
+        <a href="/guides/">All Guides</a>
+        <a href="/guides/calisthenics-workouts/">Calisthenics</a>
+        <a href="/guides/kettlebell-workouts/">Kettlebell</a>
+        <a href="/guides/isometric-exercises/">Isometric</a>
+        <a href="/guides/hiit-workouts/">HIIT</a>
+        <a href="/guides/crossfit-workouts/">CrossFit</a>
+        <a href="/guides/strength-training/">Strength</a>
+        <a href="/tools/workout-timer/">Timer</a>
+        <a href="/about/">About</a>
+        <a href="/whats-new/">What&#39;s New</a>
+        <a href="/whats-next/">What&#39;s Next</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/support/">Support</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+    var PRESETS = {
+      tabata: { work: 20, rest: 10, rounds: 8, prep: 5, lockRest: false },
+      hiit: { work: 40, rest: 20, rounds: 10, prep: 5, lockRest: false },
+      emom: { work: 60, rest: 0, rounds: 10, prep: 5, lockRest: true },
+      amrap: { work: 1200, rest: 0, rounds: 1, prep: 5, lockRest: true }
+    };
+    var mode = "tabata", running = false, paused = false, sound = true, laps = 0;
+    var phases = [], pIdx = 0, rem = 0, totalSecs = 0, doneBefore = 0, raf = 0, lastTs = 0, lastWhole = -1;
+    var ctxAudio = null;
+
+    var $ = function (id) { return document.getElementById(id); };
+    var elPhase = $("tPhase"), elClock = $("tClock"), elInfo = $("tInfo"), elBar = $("tBar");
+    var btnStart = $("tStart"), btnReset = $("tReset"), btnLap = $("tLap"), btnSound = $("tSound");
+    var inWork = $("inWork"), inRest = $("inRest"), inRounds = $("inRounds"), inPrep = $("inPrep");
+
+    function beep(freq, dur, vol) {
+      if (!sound) return;
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!ctxAudio) ctxAudio = new AC();
+        if (ctxAudio.state === "suspended") ctxAudio.resume();
+        var o = ctxAudio.createOscillator(), g = ctxAudio.createGain();
+        o.type = "sine"; o.frequency.value = freq;
+        g.gain.setValueAtTime(vol || 0.14, ctxAudio.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctxAudio.currentTime + dur);
+        o.connect(g); g.connect(ctxAudio.destination);
+        o.start(); o.stop(ctxAudio.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function fmt(s) {
+      s = Math.max(0, Math.ceil(s - 0.001));
+      var m = Math.floor(s / 60), r = s % 60;
+      return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+    }
+
+    function cfg() {
+      var w = Math.max(5, Math.min(3600, parseInt(inWork.value, 10) || 20));
+      var rs = mode === "emom" || mode === "amrap" ? 0 : Math.max(0, Math.min(600, parseInt(inRest.value, 10) || 0));
+      var rd = mode === "amrap" ? 1 : Math.max(1, Math.min(99, parseInt(inRounds.value, 10) || 1));
+      var pr = Math.max(0, Math.min(30, parseInt(inPrep.value, 10) || 0));
+      return { w: w, rs: rs, rd: rd, pr: pr };
+    }
+
+    function buildSchedule() {
+      var c = cfg();
+      phases = [];
+      if (c.pr > 0) phases.push({ kind: "ready", label: "GET READY", secs: c.pr, round: 1, rounds: c.rd });
+      for (var i = 1; i <= c.rd; i++) {
+        var lbl = mode === "emom" ? "MINUTE " + i : (mode === "amrap" ? "AMRAP WORK" : "WORK");
+        phases.push({ kind: "work", label: lbl, secs: c.w, round: i, rounds: c.rd });
+        if (c.rs > 0 && i < c.rd) phases.push({ kind: "rest", label: "REST", secs: c.rs, round: i, rounds: c.rd });
+      }
+      totalSecs = phases.reduce(function (a, b) { return a + b.secs; }, 0);
+      pIdx = 0; doneBefore = 0; rem = phases[0] ? phases[0].secs : 0; lastWhole = Math.ceil(rem);
+    }
+
+    function draw() {
+      var cur = phases[pIdx];
+      var c = cfg();
+      if (!cur) {
+        elPhase.className = "tool-phase done"; elPhase.textContent = "COMPLETE";
+        elClock.textContent = "00:00";
+        elInfo.textContent = "Finished " + c.rd + (c.rd === 1 ? " interval" : " rounds") + (mode === "amrap" ? " · " + laps + " rounds logged" : "");
+        elBar.style.width = "100%";
+        return;
+      }
+      elPhase.className = "tool-phase " + cur.kind;
+      if (!running && !paused && pIdx === 0) {
+        elPhase.textContent = mode.toUpperCase() + " READY";
+        elClock.textContent = fmt(c.w);
+      } else {
+        elPhase.textContent = running ? cur.label : (cur.label + " (PAUSED)");
+        elClock.textContent = fmt(rem);
+      }
+      var woSecs = phases.filter(function (x) { return x.kind !== "ready"; }).reduce(function (a, b) { return a + b.secs; }, 0);
+      elInfo.textContent = (mode === "amrap" ? "AMRAP cap " + fmt(c.w) + " · Laps: " + laps : "Round " + cur.round + " of " + cur.rounds + " · Workout " + fmt(woSecs));
+      var pct = totalSecs ? Math.min(100, Math.max(0, (doneBefore + (cur.secs - rem)) / totalSecs * 100)) : 0;
+      elBar.style.width = pct.toFixed(1) + "%";
+    }
+
+    function reset() {
+      cancelAnimationFrame(raf);
+      running = false; paused = false; laps = 0;
+      btnLap.textContent = "Log Round (0)";
+      btnStart.textContent = "Start"; btnStart.classList.remove("pause");
+      buildSchedule(); draw();
+    }
+
+    function tick(ts) {
+      if (!running) return;
+      var dt = Math.min(0.25, (ts - lastTs) / 1000);
+      lastTs = ts;
+      rem -= dt;
+      while (rem <= 0 && pIdx < phases.length) {
+        doneBefore += phases[pIdx].secs;
+        pIdx++;
+        if (pIdx < phases.length) {
+          rem += phases[pIdx].secs;
+          lastWhole = Math.ceil(rem);
+          beep(phases[pIdx].kind === "work" ? 880 : 520, 0.22, 0.18);
+        } else {
+          rem = 0; running = false; paused = false;
+          btnStart.textContent = "Start"; btnStart.classList.remove("pause");
+          beep(1046, 0.35, 0.2);
+          draw();
+          return;
+        }
+      }
+      var whole = Math.ceil(rem);
+      if (whole !== lastWhole && whole <= 3 && whole >= 1) {
+        lastWhole = whole;
+        beep(660, 0.09, 0.12);
+      } else if (whole !== lastWhole) {
+        lastWhole = whole;
+      }
+      draw();
+      raf = requestAnimationFrame(tick);
+    }
+
+    function toggleStart() {
+      if (running) {
+        running = false; paused = true;
+        cancelAnimationFrame(raf);
+        btnStart.textContent = "Resume"; btnStart.classList.remove("pause");
+        draw();
+      } else {
+        if (pIdx >= phases.length) reset();
+        running = true; paused = false; lastTs = performance.now();
+        btnStart.textContent = "Pause"; btnStart.classList.add("pause");
+        beep(phases[pIdx].kind === "work" ? 880 : 660, 0.16, 0.16);
+        raf = requestAnimationFrame(tick);
+      }
+    }
+
+    $("modeTabs").addEventListener("click", function (e) {
+      var btn = e.target.closest(".tool-tab");
+      if (!btn) return;
+      mode = btn.getAttribute("data-mode");
+      document.querySelectorAll(".tool-tab").forEach(function (b) { b.classList.toggle("on", b === btn); });
+      var p = PRESETS[mode];
+      inWork.value = p.work; inRest.value = p.rest; inRounds.value = p.rounds; inPrep.value = p.prep;
+      $("fRest").style.display = mode === "emom" || mode === "amrap" ? "none" : "flex";
+      $("fRounds").style.display = mode === "amrap" ? "none" : "flex";
+      btnLap.hidden = mode !== "amrap";
+      reset();
+    });
+
+    [inWork, inRest, inRounds, inPrep].forEach(function (inp) {
+      inp.addEventListener("change", function () { if (!running) reset(); });
+    });
+
+    btnStart.addEventListener("click", toggleStart);
+    btnReset.addEventListener("click", reset);
+    btnLap.addEventListener("click", function () {
+      laps++;
+      btnLap.textContent = "Log Round (" + laps + ")";
+      if (!running && !paused) draw(); else draw();
+    });
+    btnSound.addEventListener("click", function () {
+      sound = !sound;
+      btnSound.textContent = sound ? "Sound: On" : "Sound: Off";
+      btnSound.setAttribute("aria-pressed", String(sound));
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.target.tagName === "INPUT") return;
+      if (e.code === "Space") { e.preventDefault(); toggleStart(); }
+      else if (e.key === "r" || e.key === "R") reset();
+      else if ((e.key === "l" || e.key === "L") && !btnLap.hidden) btnLap.click();
+    });
+
+    reset();
+  })();
+  </script>
+</body>
+</html>
